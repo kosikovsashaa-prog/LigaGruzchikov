@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ИП Косиков А.Г. - Подбор персонала</title>
+  <!-- ИЗМЕНЕНО: Обновлен заголовок для поисковиков -->
+  <title>Лига Грузчиков и Разнорабочих - Подбор персонала</title>
   <style>
     /* Базовые настройки */
     body {
@@ -27,7 +28,8 @@
       z-index: 100;
       box-shadow: 0 4px 10px rgba(0,0,0,0.3);
     }
-    .logo-text { font-size: 20px; font-weight: 800; letter-spacing: 1px; color: #facc15; } 
+    /* ИЗМЕНЕНО: Немного уменьшен шрифт, чтобы длинное название влезло */
+    .logo-text { font-size: 18px; font-weight: 800; letter-spacing: 1px; color: #facc15; text-transform: uppercase; } 
     .header-contacts { display: flex; align-items: center; gap: 20px; }
     .header-phone { color: white; text-decoration: none; font-size: 18px; font-weight: bold; transition: color 0.3s; }
     .header-phone:hover { color: #facc15; }
@@ -149,26 +151,44 @@
     input:focus, select:focus, textarea:focus { border-color: #facc15; background: white; }
     textarea { resize: vertical; min-height: 80px; }
     
-    /* Плавающая кнопка Telegram */
-    .telegram-float {
-      position: fixed; bottom: 30px; right: 30px;
-      background-color: #27A7E7;
+    /* ИЗМЕНЕНО: Блок для плавающих кнопок на Юго-Востоке */
+    .floating-widgets {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 1000;
+    }
+    
+    .float-btn {
       color: white;
       padding: 12px 20px;
       border-radius: 50px;
       text-decoration: none;
-      font-weight: bold; font-size: 15px;
-      box-shadow: 0 5px 20px rgba(39, 167, 231, 0.4);
-      display: flex; align-items: center; gap: 8px; z-index: 1000;
+      font-weight: bold; 
+      font-size: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      display: flex; 
+      align-items: center; 
+      gap: 8px;
       transition: transform 0.3s, background-color 0.3s;
     }
-    .telegram-float:hover { transform: translateY(-3px); background-color: #1e8bbd; }
+    
+    /* Кнопка телефона (зеленая) */
+    .float-phone { background-color: #10B981; }
+    .float-phone:hover { transform: translateY(-3px); background-color: #059669; }
+    
+    /* Кнопка Telegram (синяя) */
+    .float-tg { background-color: #27A7E7; }
+    .float-tg:hover { transform: translateY(-3px); background-color: #1e8bbd; }
     
     /* Дальний Юг: Подвал */
     footer {
       background-color: #18181b;
       color: #a1a1aa;
-      padding: 40px 20px;
+      padding: 40px 20px 60px 20px; /* Увеличен отступ снизу из-за кнопок */
       text-align: center;
       font-size: 14px;
       line-height: 1.6;
@@ -181,10 +201,15 @@
 
     /* Мобильная адаптация */
     @media (max-width: 768px) {
-      header { padding: 10px 15px; flex-direction: column; gap: 10px; }
+      /* Шапка на мобильном теперь центрируется, чтобы длинное название не ломало верстку */
+      header { padding: 10px 15px; flex-direction: column; gap: 8px; text-align: center; }
+      .logo-text { font-size: 16px; }
       .hero { padding: 80px 15px; }
       h1 { font-size: 34px; }
-      .telegram-float { bottom: 15px; right: 15px; padding: 10px 15px; font-size: 13px; }
+      
+      /* Кнопки на мобильном становятся чуть компактнее */
+      .floating-widgets { bottom: 15px; right: 15px; gap: 10px; }
+      .float-btn { padding: 10px 15px; font-size: 13px; }
     }
   </style>
 </head>
@@ -192,9 +217,9 @@
 
   <!-- Крайний Север: Шапка -->
   <header>
-    <div class="logo-text">ИП КОСИКОВ А.Г.</div>
+    <div class="logo-text">Лига Грузчиков и Разнорабочих</div>
     <div class="header-contacts">
-      <a href="tel:+70000000000" class="header-phone">+7 (000) 000-00-00</a>
+      <a href="tel:+79585087878" class="header-phone">+7 (958) 508-78-78</a>
     </div>
   </header>
 
@@ -283,7 +308,6 @@
     <h2>Оставить заявку</h2>
     <form id="orderForm">
       
-      <!-- ИЗМЕНЕНО: Поле ФИО стало обязательным -->
       <div class="input-group">
         <label>Фамилия и Имя (отчество при наличии) *</label>
         <input type="text" name="name" placeholder="Например: Иванов Иван" required>
@@ -326,10 +350,17 @@
     </form>
   </div>
 
-  <!-- Плавающая кнопка Telegram -->
-  <a href="https://t.me/ТВОЙ_ЛОГИН" class="telegram-float" target="_blank">
-    <span style="font-size: 20px;">💬</span> Написать в Telegram
-  </a>
+  <!-- ИЗМЕНЕНО: Группа плавающих виджетов -->
+  <div class="floating-widgets">
+    <!-- Кнопка Звонка -->
+    <a href="tel:+79585087878" class="float-btn float-phone">
+      <span style="font-size: 20px;">📞</span> Позвонить
+    </a>
+    <!-- Кнопка Telegram. ЗАМЕНИ ТВОЙ_ЛОГИН НА СВОЙ РЕАЛЬНЫЙ НИКНЕЙМ БЕЗ @ -->
+    <a href="https://t.me/AgentPoPodboru" class="float-btn float-tg" target="_blank">
+      <span style="font-size: 20px;">💬</span> В Telegram
+    </a>
+  </div>
 
   <!-- Дальний Юг: Подвал (Footer) с реквизитами -->
   <footer>
@@ -349,7 +380,7 @@
     </div>
   </footer>
 
-  <!-- Обновленный БЕЗОПАСНЫЙ скрипт -->
+  <!-- БЕЗОПАСНЫЙ скрипт -->
   <script>
     document.getElementById('orderForm').addEventListener('submit', function(e) {
       e.preventDefault();
@@ -372,7 +403,6 @@
         'cleaners': 'Уборщики'
       };
       
-      // Собираем данные в один пакет (формат JSON)
       const orderData = {
         name: name,
         service: servicesMap[serviceValue] || 'Не указано',
@@ -382,10 +412,8 @@
         phone: formData.get('phone')
       };
 
-      // ВСТАВЬ СЮДА ССЫЛКУ ИЗ MAKE.COM (между кавычек)
       const secureWebhookUrl = 'https://hook.eu1.make.com/gpu13x33nhk6hzm89zfrebz20n1pu93l';
 
-      // Отправляем данные
       fetch(secureWebhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
