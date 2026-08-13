@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ИП Косиков А.Г. - Подбор персонала</title>
+  <style>
+    /* Базовые настройки */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f4f5; 
+      color: #27272a;
+      scroll-behavior: smooth;
+    }
+    
+    /* Крайний Север: Шапка сайта (Header) */
+    header {
+      background-color: #18181b; 
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .logo-text { font-size: 20px; font-weight: 800; letter-spacing: 1px; color: #facc15; } 
+    .header-contacts { display: flex; align-items: center; gap: 20px; }
+    .header-phone { color: white; text-decoration: none; font-size: 18px; font-weight: bold; transition: color 0.3s; }
+    .header-phone:hover { color: #facc15; }
+    
+    /* Север: Главный экран */
+    .hero {
+      padding: 100px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #27272a 0%, #18181b 100%);
+      color: white;
+      position: relative;
+    }
+    h1 { font-size: 46px; margin-bottom: 20px; font-weight: 900; text-transform: uppercase; line-height: 1.1; color: #ffffff; }
+    h1 span { color: #facc15; } 
+    .hero p { font-size: 18px; margin-bottom: 30px; max-width: 650px; color: #a1a1aa; }
+    
+    /* Инфографика-плашки */
+    .badges {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .badge {
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      color: #facc15;
+      padding: 8px 16px;
+      border-radius: 4px; 
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* Главная кнопка */
+    .btn {
+      background-color: #facc15;
+      color: #18181b;
+      padding: 16px 35px;
+      text-decoration: none;
+      font-size: 18px;
+      border-radius: 4px;
+      font-weight: 900;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(250, 204, 21, 0.3);
+    }
+    .btn:hover { background-color: #eab308; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(250, 204, 21, 0.4); }
+
+    /* Блок с ценами */
+    .prices { padding: 60px 20px; text-align: center; }
+    .prices h2 { font-size: 34px; margin-bottom: 40px; font-weight: 900; text-transform: uppercase; color: #18181b; }
+    
+    .prices-grid { 
+      display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; max-width: 1000px; margin: 0 auto;
+    }
+    
+    .price-card {
+      background: white;
+      border-radius: 6px;
+      border: 1px solid #e4e4e7;
+      border-top: 4px solid #facc15; 
+      max-width: 280px;
+      width: 100%;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .price-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-top-color: #18181b; }
+    
+    .card-img { width: 100%; height: 160px; object-fit: cover; filter: grayscale(20%) contrast(110%); } 
+
+    .card-content { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+    .price-card h3 { font-size: 22px; margin: 0 0 10px 0; color: #18181b; font-weight: 800; }
+    .price-card .desc { color: #52525b; font-size: 14px; margin-bottom: 15px; flex-grow: 1; }
+    .price-card .price { font-size: 26px; font-weight: 900; color: #18181b; margin: 0 0 15px 0; }
+    .price-card .min-order { background: #f4f4f5; padding: 8px; border-radius: 4px; font-size: 13px; font-weight: 700; color: #52525b; border-left: 3px solid #facc15; }
+
+    /* Блок заявки */
+    .contact {
+      background-color: #e4e4e7;
+      padding: 60px 20px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .contact h2 { font-size: 34px; margin-bottom: 30px; font-weight: 900; text-transform: uppercase; color: #18181b; }
+    
+    form {
+      background: white;
+      padding: 40px;
+      border-radius: 6px;
+      border-top: 4px solid #18181b;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      width: 100%;
+      max-width: 500px;
+      display: flex; flex-direction: column; gap: 15px; box-sizing: border-box;
+    }
+    
+    .input-group { display: flex; flex-direction: column; text-align: left; }
+    .input-group label { font-size: 13px; font-weight: 700; color: #52525b; margin-bottom: 6px; text-transform: uppercase; }
+    
+    input, select, textarea {
+      padding: 14px;
+      border: 1px solid #d4d4d8;
+      border-radius: 4px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.3s;
+      background: #fafafa;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #facc15; background: white; }
+    textarea { resize: vertical; min-height: 80px; }
+    
+    /* Плавающая кнопка Telegram */
+    .telegram-float {
+      position: fixed; bottom: 30px; right: 30px;
+      background-color: #27A7E7;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold; font-size: 15px;
+      box-shadow: 0 5px 20px rgba(39, 167, 231, 0.4);
+      display: flex; align-items: center; gap: 8px; z-index: 1000;
+      transition: transform 0.3s, background-color 0.3s;
+    }
+    .telegram-float:hover { transform: translateY(-3px); background-color: #1e8bbd; }
+    
+    /* Дальний Юг: Подвал */
+    footer {
+      background-color: #18181b;
+      color: #a1a1aa;
+      padding: 40px 20px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.6;
+      border-top: 5px solid #facc15;
+    }
+    .footer-content { max-width: 800px; margin: 0 auto; }
+    footer a { color: #facc15; text-decoration: none; border-bottom: 1px dashed #facc15; }
+    footer a:hover { border-bottom-style: solid; }
+    .footer-title { color: white; font-weight: bold; font-size: 16px; margin-bottom: 10px; }
+
+    /* Мобильная адаптация */
+    @media (max-width: 768px) {
+      header { padding: 10px 15px; flex-direction: column; gap: 10px; }
+      .hero { padding: 80px 15px; }
+      h1 { font-size: 34px; }
+      .telegram-float { bottom: 15px; right: 15px; padding: 10px 15px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Крайний Север: Шапка -->
+  <header>
+    <div class="logo-text">ИП КОСИКОВ А.Г.</div>
+    <div class="header-contacts">
+      <a href="tel:+70000000000" class="header-phone">+7 (000) 000-00-00</a>
+    </div>
+  </header>
+
+  <!-- Север: Главный экран -->
+  <div class="hero">
+    <h1>Надежный <span>линейный персонал</span> на объекты</h1>
+    <div class="badges">
+      <div class="badge">В течение 3 часов уже у вас</div>
+      <div class="badge">Работаем по договору</div>
+      <div class="badge">Опытные бригады</div>
+    </div>
+    <p>Решаем задачи любой сложности на строительных объектах, складах и производствах. Строгий контроль качества и полная материальная ответственность.</p>
+    <a href="#form-section" class="btn">Рассчитать стоимость</a>
+  </div>
+
+  <!-- Центр: Услуги -->
+  <div class="prices">
+    <h2>Тарифы на услуги</h2>
+    <div class="prices-grid">
+      
+      <div class="price-card">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Грузчики" class="card-img">
+        <div class="card-content">
+          <h3>Грузчики</h3>
+          <p class="desc">Погрузка/разгрузка фур, вагонов, переезды, работа на складах.</p>
+          <div class="price">от 650 ₽/час</div>
+          <div class="min-order">Минимальный заказ: 4 часа</div>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <img src="https://images.unsplash.com/photo-1541888086425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Разнорабочие" class="card-img">
+        <div class="card-content">
+          <h3>Разнорабочие</h3>
+          <p class="desc">Помощь мастерам, перемещение стройматериалов по этажам.</p>
+          <div class="price">от 600 ₽/час</div>
+          <div class="min-order">Минимальный заказ: 4 часа</div>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356f12?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Землекопы" class="card-img">
+        <div class="card-content">
+          <h3>Землекопы</h3>
+          <p class="desc">Ручная копка траншей под кабель, ям, планировка участка.</p>
+          <div class="price">от 600 ₽/час</div>
+          <div class="min-order">Минимальный заказ: 4 часа</div>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <img src="https://images.unsplash.com/photo-1536895058696-a69b1c7ba34e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Демонтажники" class="card-img">
+        <div class="card-content">
+          <h3>Демонтажники</h3>
+          <p class="desc">Снос стен, снятие стяжки, штукатурки, демонтаж конструкций.</p>
+          <div class="price">от 600 ₽/час</div>
+          <div class="min-order">Минимальный заказ: 4 часа</div>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Подсобные рабочие" class="card-img">
+        <div class="card-content">
+          <h3>Подсобные рабочие</h3>
+          <p class="desc">Специализированная помощь монолитчикам, каменщикам и т.д.</p>
+          <div class="price">от 700 ₽/час</div>
+          <div class="min-order">Минимальный заказ: 4 часа</div>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Уборщики" class="card-img">
+        <div class="card-content">
+          <h3>Уборщики</h3>
+          <p class="desc">Сбор строительного мусора в мешки, вынос в пухто, уборка снега.</p>
+          <div class="price">от 650 ₽/час</div>
+          <div class="min-order">Минимальный заказ: 4 часа</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Юг: Форма заявки -->
+  <div class="contact" id="form-section">
+    <h2>Оставить заявку</h2>
+    <form id="orderForm">
+      
+      <!-- ИЗМЕНЕНО: Поле ФИО стало обязательным -->
+      <div class="input-group">
+        <label>Фамилия и Имя (отчество при наличии) *</label>
+        <input type="text" name="name" placeholder="Например: Иванов Иван" required>
+      </div>
+      
+      <div class="input-group">
+        <label>Категория персонала *</label>
+        <select name="service" required>
+          <option value="" disabled selected>Выберите из списка...</option>
+          <option value="loaders">Грузчики</option>
+          <option value="workers">Разнорабочие</option>
+          <option value="diggers">Землекопы</option>
+          <option value="demolition">Демонтажники</option>
+          <option value="helpers">Подсобные рабочие</option>
+          <option value="cleaners">Уборщики</option>
+        </select>
+      </div>
+      
+      <div class="input-group">
+        <label>Адрес объекта *</label>
+        <input type="text" name="address" placeholder="Город, улица, дом" required>
+      </div>
+
+      <div class="input-group">
+        <label>Подробное описание задачи *</label>
+        <textarea name="task" placeholder="Опишите, что конкретно нужно делать бригаде..." required></textarea>
+      </div>
+      
+      <div class="input-group">
+        <label>Количество часов (минимум 4) *</label>
+        <input type="number" name="hours" min="4" placeholder="4" required>
+      </div>
+
+      <div class="input-group">
+        <label>Контактный телефон *</label>
+        <input type="tel" name="phone" placeholder="+7 (999) 000-00-00" required>
+      </div>
+      
+      <button type="submit" class="btn" style="margin-top: 10px;">Отправить заявку</button>
+    </form>
+  </div>
+
+  <!-- Плавающая кнопка Telegram -->
+  <a href="https://t.me/ТВОЙ_ЛОГИН" class="telegram-float" target="_blank">
+    <span style="font-size: 20px;">💬</span> Написать в Telegram
+  </a>
+
+  <!-- Дальний Юг: Подвал (Footer) с реквизитами -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-title">Индивидуальный предприниматель Косиков Александр Григорьевич</div>
+      <p>
+        ОГРНИП: 326400000042450 | ИНН: 7707083893<br>
+        Система налогообложения: УСН 6%
+      </p>
+      <p>
+        Банк: КИРОВСКОЕ ОТДЕЛЕНИЕ N8612 ПАО СБЕРБАНК<br>
+        Р/С: 40802810322270007407 | К/С: 30101810500000000609 | БИК: 043304609
+      </p>
+      <p style="margin-top: 20px;">
+        Оставляя заявку, вы принимаете условия <a href="#">Публичной оферты</a>.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Обновленный БЕЗОПАСНЫЙ скрипт -->
+  <script>
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+      
+      const name = formData.get('name').trim();
+      if (name.split(/\s+/).length < 2) {
+        alert('Пожалуйста, введите и Фамилию, и Имя (минимум 2 слова).');
+        return; 
+      }
+      
+      const serviceValue = formData.get('service');
+      const servicesMap = {
+        'loaders': 'Грузчики',
+        'workers': 'Разнорабочие',
+        'diggers': 'Землекопы',
+        'demolition': 'Демонтажники',
+        'helpers': 'Подсобные рабочие',
+        'cleaners': 'Уборщики'
+      };
+      
+      // Собираем данные в один пакет (формат JSON)
+      const orderData = {
+        name: name,
+        service: servicesMap[serviceValue] || 'Не указано',
+        address: formData.get('address'),
+        task: formData.get('task'),
+        hours: formData.get('hours'),
+        phone: formData.get('phone')
+      };
+
+      // ВСТАВЬ СЮДА ССЫЛКУ ИЗ MAKE.COM (между кавычек)
+      const secureWebhookUrl = 'https://hook.eu1.make.com/gpu13x33nhk6hzm89zfrebz20n1pu93l';
+
+      // Отправляем данные
+      fetch(secureWebhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderData)
+      })
+      .then(response => {
+        if(response.ok) {
+          alert('Заявка успешно отправлена! Ожидайте звонка.');
+          this.reset();
+        } else {
+          alert('Произошла ошибка при отправке.');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
