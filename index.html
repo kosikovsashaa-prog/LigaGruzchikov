@@ -18,17 +18,20 @@
     header {
       background-color: #18181b; 
       color: white;
-      padding: 10px 30px;
+      padding: 10px 40px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
     }
     
-    .header-logo { height: 50px; object-fit: contain; }
+    .header-logo { 
+      height: 85px; 
+      object-fit: contain; 
+    }
     
     .header-contacts { display: flex; align-items: center; gap: 20px; }
     .header-phone { color: white; text-decoration: none; font-size: 18px; font-weight: bold; transition: color 0.3s; }
@@ -48,47 +51,78 @@
       overflow: hidden; 
     }
     
-    /* Позиционирование и стилизация живых персонажей */
     .hero-content {
       position: relative;
       z-index: 2;
+      max-width: 750px; 
     }
+    h1 { font-size: 46px; margin-bottom: 20px; font-weight: 900; text-transform: uppercase; line-height: 1.1; color: #ffffff; text-shadow: 0 4px 15px rgba(0,0,0,0.6); }
+    h1 span { color: #facc15; } 
+    .hero p { font-size: 18px; margin-bottom: 30px; max-width: 650px; color: #d4d4d8; margin-left: auto; margin-right: auto; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
     
     .hero-character {
       position: absolute;
-      bottom: 0;
-      height: 90%;
+      bottom: -5px; 
+      height: 85%;
+      width: auto;
+      max-width: 35%; 
+      object-fit: contain;
+      object-position: bottom; 
       z-index: 1;
       pointer-events: none; 
-      
-      /* CSS-Магия: Цветокоррекция и тень для реалистичности */
       filter: drop-shadow(0px 15px 25px rgba(0, 0, 0, 0.9)) brightness(0.85) contrast(1.1);
-      
-      /* CSS-Магия: Плавное растворение ног в темноте фона */
-      -webkit-mask-image: linear-gradient(to top, transparent 0%, black 25%);
-      mask-image: linear-gradient(to top, transparent 0%, black 25%);
+      -webkit-mask-image: linear-gradient(to top, transparent 0%, black 15%);
+      mask-image: linear-gradient(to top, transparent 0%, black 15%);
     }
     
-    .character-west { left: 2%; }
-    .character-east { right: 2%; transform: scaleX(-1); }
+    .character-west { left: 0; }
+    .character-east { right: 0; transform: scaleX(-1); }
 
-    h1 { font-size: 46px; margin-bottom: 20px; font-weight: 900; text-transform: uppercase; line-height: 1.1; color: #ffffff; }
-    h1 span { color: #facc15; } 
-    .hero p { font-size: 18px; margin-bottom: 30px; max-width: 650px; color: #a1a1aa; margin-left: auto; margin-right: auto; }
-    
     .badges { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; justify-content: center; }
-    .badge { background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.3); color: #facc15; padding: 8px 16px; border-radius: 4px; font-size: 14px; font-weight: 700; text-transform: uppercase; }
+    .badge { background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.3); color: #facc15; padding: 8px 16px; border-radius: 4px; font-size: 14px; font-weight: 700; text-transform: uppercase; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
 
     .btn { background-color: #facc15; color: #18181b; padding: 16px 35px; text-decoration: none; font-size: 18px; border-radius: 4px; font-weight: 900; text-transform: uppercase; transition: all 0.3s ease; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(250, 204, 21, 0.3); display: inline-block; }
     .btn:hover { background-color: #eab308; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(250, 204, 21, 0.4); }
+
+    /* НОВАЯ ПОЛОСА ДОВЕРИЯ */
+    .trust-bar {
+      background-color: #facc15;
+      color: #18181b;
+      padding: 15px 20px;
+      font-weight: 800;
+      font-size: 15px;
+      text-transform: uppercase;
+      text-align: center;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
 
     /* Услуги */
     .prices { padding: 60px 20px; text-align: center; }
     .prices h2 { font-size: 34px; margin-bottom: 40px; font-weight: 900; text-transform: uppercase; color: #18181b; }
     .prices-grid { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; max-width: 1000px; margin: 0 auto; }
-    .price-card { background: white; border-radius: 6px; border: 1px solid #e4e4e7; border-top: 4px solid #facc15; max-width: 280px; width: 100%; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; display: flex; flex-direction: column; }
+    
+    .price-card { 
+      background: white; 
+      border-radius: 6px; 
+      border: 1px solid #e4e4e7; 
+      border-top: 4px solid #facc15; 
+      max-width: 280px; 
+      width: 100%; 
+      overflow: hidden; 
+      transition: transform 0.3s, box-shadow 0.3s; 
+      display: flex; 
+      flex-direction: column; 
+      animation: fadeInUp 0.6s ease forwards;
+    }
     .price-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-top-color: #18181b; }
-    .card-img { width: 100%; height: 160px; object-fit: cover; filter: grayscale(20%) contrast(110%); } 
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-img { width: 100%; height: 160px; object-fit: cover; filter: grayscale(10%) contrast(110%); } 
     .card-content { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
     .price-card h3 { font-size: 22px; margin: 0 0 10px 0; color: #18181b; font-weight: 800; }
     .price-card .desc { color: #52525b; font-size: 14px; margin-bottom: 15px; flex-grow: 1; }
@@ -105,11 +139,13 @@
     input:focus, select:focus, textarea:focus { border-color: #facc15; background: white; }
     textarea { resize: vertical; min-height: 80px; }
     
-    /* Плавающие виджеты */
+    /* Плавающие виджеты (Кнопка звонка теперь фирменно-желтая) */
     .floating-widgets { position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 1000; }
     .float-btn { color: white; padding: 12px 20px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 8px; transition: transform 0.3s, background-color 0.3s; }
-    .float-phone { background-color: #10B981; }
-    .float-phone:hover { transform: translateY(-3px); background-color: #059669; }
+    
+    .float-phone { background-color: #facc15; color: #18181b; font-weight: 900; }
+    .float-phone:hover { transform: translateY(-3px); background-color: #eab308; }
+    
     .float-tg { background-color: #27A7E7; }
     .float-tg:hover { transform: translateY(-3px); background-color: #1e8bbd; }
     
@@ -122,7 +158,7 @@
 
     /* Мобильная адаптация */
     @media (max-width: 1000px) { .hero-character { display: none; } }
-    @media (max-width: 768px) { header { padding: 10px 15px; flex-direction: column; gap: 8px; text-align: center; } .header-logo { height: 40px; } .hero { padding: 80px 15px; } h1 { font-size: 34px; } .floating-widgets { bottom: 15px; right: 15px; gap: 10px; } .float-btn { padding: 10px 15px; font-size: 13px; } }
+    @media (max-width: 768px) { header { padding: 10px 15px; flex-direction: column; gap: 12px; text-align: center; } .header-logo { height: 60px; } .hero { padding: 80px 15px; } h1 { font-size: 34px; } .trust-bar { font-size: 12px; padding: 12px 10px; } .floating-widgets { bottom: 15px; right: 15px; gap: 10px; } .float-btn { padding: 10px 15px; font-size: 13px; } }
   </style>
 </head>
 <body>
@@ -135,29 +171,33 @@
   </header>
 
   <div class="hero">
-    <!-- Персонаж на Западе -->
     <img src="worker-west.png" alt="Грузчик" class="hero-character character-west">
     
     <div class="hero-content">
       <h1>Надежный <span>линейный персонал</span> на объекты</h1>
       <div class="badges">
         <div class="badge">В течение 3 часов уже у вас</div>
-        <div class="badge">Работаем по договору</div>
+        <div class="badge">Работаем без предоплаты</div>
         <div class="badge">Опытные бригады</div>
       </div>
       <p>Решаем задачи любой сложности на строительных объектах, складах и производствах. Строгий контроль качества и полная материальная ответственность.</p>
       <a href="#form-section" class="btn">Рассчитать стоимость</a>
     </div>
 
-    <!-- Персонаж на Востоке -->
     <img src="worker-east.png" alt="Разнорабочий" class="hero-character character-east">
+  </div>
+
+  <!-- Полоса доверия -->
+  <div class="trust-bar">
+    ⏱ Грузчики от 2 часов, разнорабочие — планово и срочно &nbsp;|&nbsp; 💵 Без предоплаты &nbsp;|&nbsp; 🔄 Быстрая замена при форс-мажорах
   </div>
 
   <div class="prices">
     <h2>Тарифы на услуги</h2>
     <div class="prices-grid">
+      
       <div class="price-card">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Грузчики" class="card-img">
+        <img src="card-loaders.jpg" alt="Грузчики" class="card-img">
         <div class="card-content">
           <h3>Грузчики</h3>
           <p class="desc">Погрузка/разгрузка фур, вагонов, переезды, работа на складах.</p>
@@ -167,7 +207,7 @@
       </div>
 
       <div class="price-card">
-        <img src="https://images.unsplash.com/photo-1541888086425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Разнорабочие" class="card-img">
+        <img src="card-workers.jpg" alt="Разнорабочие" class="card-img">
         <div class="card-content">
           <h3>Разнорабочие</h3>
           <p class="desc">Помощь мастерам, перемещение стройматериалов по этажам.</p>
@@ -177,7 +217,7 @@
       </div>
 
       <div class="price-card">
-        <img src="https://images.unsplash.com/photo-1504307651254-35680f356f12?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Землекопы" class="card-img">
+        <img src="card-diggers.jpg" alt="Землекопы" class="card-img">
         <div class="card-content">
           <h3>Землекопы</h3>
           <p class="desc">Ручная копка траншей под кабель, ям, планировка участка.</p>
@@ -187,7 +227,7 @@
       </div>
 
       <div class="price-card">
-        <img src="https://images.unsplash.com/photo-1536895058696-a69b1c7ba34e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Демонтажники" class="card-img">
+        <img src="card-demolition.jpg" alt="Демонтажники" class="card-img">
         <div class="card-content">
           <h3>Демонтажники</h3>
           <p class="desc">Снос стен, снятие стяжки, штукатурки, демонтаж конструкций.</p>
@@ -197,7 +237,7 @@
       </div>
 
       <div class="price-card">
-        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Подсобные рабочие" class="card-img">
+        <img src="card-helpers.jpg" alt="Подсобные рабочие" class="card-img">
         <div class="card-content">
           <h3>Подсобные рабочие</h3>
           <p class="desc">Специализированная помощь монолитчикам, каменщикам и т.д.</p>
@@ -207,7 +247,7 @@
       </div>
 
       <div class="price-card">
-        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Уборщики" class="card-img">
+        <img src="card-cleaners.jpg" alt="Уборщики" class="card-img">
         <div class="card-content">
           <h3>Уборщики</h3>
           <p class="desc">Сбор строительного мусора в мешки, вынос в пухто, уборка снега.</p>
@@ -215,6 +255,7 @@
           <div class="min-order">Минимальный заказ: 4 часа</div>
         </div>
       </div>
+
     </div>
   </div>
 
@@ -222,11 +263,11 @@
     <h2>Оставить заявку</h2>
     <form id="orderForm">
       <div class="input-group">
-        <label>Фамилия и Имя (отчество при наличии) *</label>
+        <label>👤 Фамилия и Имя (отчество при наличии) *</label>
         <input type="text" name="name" placeholder="Например: Иванов Иван" required>
       </div>
       <div class="input-group">
-        <label>Категория персонала *</label>
+        <label>🛠 Категория персонала *</label>
         <select name="service" required>
           <option value="" disabled selected>Выберите из списка...</option>
           <option value="loaders">Грузчики</option>
@@ -238,19 +279,19 @@
         </select>
       </div>
       <div class="input-group">
-        <label>Адрес объекта *</label>
+        <label>📍 Адрес объекта *</label>
         <input type="text" name="address" placeholder="Город, улица, дом" required>
       </div>
       <div class="input-group">
-        <label>Подробное описание задачи *</label>
+        <label>📝 Подробное описание задачи *</label>
         <textarea name="task" placeholder="Опишите, что конкретно нужно делать бригаде..." required></textarea>
       </div>
       <div class="input-group">
-        <label>Количество часов (минимум 4) *</label>
+        <label>⏱ Количество часов (минимум 4) *</label>
         <input type="number" name="hours" min="4" placeholder="4" required>
       </div>
       <div class="input-group">
-        <label>Контактный телефон *</label>
+        <label>📞 Контактный телефон *</label>
         <input type="tel" name="phone" placeholder="+7 (999) 000-00-00" required>
       </div>
       <button type="submit" class="btn" style="margin-top: 10px;">Отправить заявку</button>
@@ -261,9 +302,9 @@
     <a href="tel:+79585087878" class="float-btn float-phone">
       <span style="font-size: 20px;">📞</span> Позвонить
     </a>
-    <a href="https://t.me/ТВОЙ_ЛОГИН" class="float-btn float-tg" target="_blank">
-      <span style="font-size: 20px;">💬</span> В Telegram
-    </a>
+    <a href="https://t.me/AgentPoPodboru" class="float-btn float-tg" target="_blank">
+  <span style="font-size: 20px;">💬</span> Мы в Telegram
+</a>
   </div>
 
   <footer>
